@@ -1,5 +1,7 @@
 """Lint and test boardfarm-docsis on multiple python environments."""
 
+import os
+
 import nox
 
 _PYTHON_VERSIONS = ["3.11"]
@@ -9,6 +11,12 @@ _PYTHON_VERSIONS = ["3.11"]
 nox.options.error_on_external_run = True
 nox.options.default_venv_backend = "uv"
 
+os.environ.setdefault(
+    "UV_DEFAULT_INDEX",
+    "http://pypi.boardfarm.upclabs.com:3141/root/boardfarm-lgi/+simple/",
+)
+os.environ.setdefault("UV_INSECURE_HOST", "pypi.boardfarm.upclabs.com nox")
+
 
 @nox.session(python=_PYTHON_VERSIONS)
 def lint(session: nox.Session) -> None:
@@ -16,7 +24,7 @@ def lint(session: nox.Session) -> None:
 
     # noqa: DAR101: - session
     """
-    session.install("--upgrade", "--pre", "boardfarm3")
+    session.install("--upgrade", "--pre", "boardfarm3[api]")
     # if we install . with --pre then not just the pre-releases of boardfarm packages
     # are picked up
     session.install("--upgrade", ".[dev]")
@@ -32,7 +40,7 @@ def pylint(session: nox.Session) -> None:
 
     # noqa: DAR101: - session
     """
-    session.install("--upgrade", "--pre", "boardfarm3")
+    session.install("--upgrade", "--pre", "boardfarm3[api]")
     session.install("--upgrade", ".", "pylint==3.2.6")
     session.run("pylint", "boardfarm3_docsis")
 
@@ -49,6 +57,6 @@ def boardfarm_help(session: nox.Session) -> None:
     This helps identifying integration issues with the plugins/devices.
     # noqa: DAR101
     """
-    session.install("--upgrade", "--pre", "boardfarm3")
+    session.install("--upgrade", "--pre", "boardfarm3[api]")
     session.install("--upgrade", "-e", ".")
     session.run("boardfarm", "--help")

@@ -17,7 +17,8 @@ exclude =
     scripts,
     # virtual environments
     .venv,
-    venv
+    venv,
+    unittests
 max-complexity = 10
 max-line-length = 88
 extend-ignore = DAR, E501, F811, E203, A003
