@@ -23,7 +23,7 @@
     requires-python = ">=3.11"
 
     dependencies = [
-        "boardfarm3>=1.0.0",
+        "boardfarm3",
         "pandas",
         "pexpect",
         "termcolor",
@@ -62,7 +62,7 @@
 
     [project.entry-points."boardfarm_api"]
         docsis_api = "boardfarm3_docsis.api.plugin"
-
+        docsis_bootfiles_api = "boardfarm3_docsis.api.bootfiles_plugin"
 
 [tool.commitizen]
     bump_message = "Bump version to $new_version"
@@ -186,6 +186,12 @@
 [tool.ruff.format]
     # Enable reformatting of code snippets in docstrings.
     docstring-code-format = true
+
+[tool.ruff.lint.per-file-ignores]
+    # Unit tests: test names say what they check; literal expected values are the point.
+    "unittests/**" = ["D103", "D104", "PLR2004"]
+    # Lazy imports: fastapi (boardfarm3[api]) is only loaded when the API plugin runs.
+    "boardfarm3_docsis/api/bootfiles_plugin.py" = ["PLC0415"]
 
 [tool.ruff.lint.mccabe]
     # Unlike Flake8, default to a complexity level of 10.

@@ -108,6 +108,7 @@ repos:
           - id: darglint2
             args: [boardfarm3_docsis]
             stages: [pre-commit]
+            exclude: ^unittests/
     - repo: local
       hooks:
           - id: nox
